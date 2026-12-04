@@ -18,8 +18,10 @@ public class ConexionDB {
         try (Connection conn = obtenerConexion()) {
             System.out.println("¡CONEXIÓN EXITOSA A ORACLE DATABASE!");
             TablaMaterial.inicializar();
+            DatosIniciales.cargar(); // Cargar datos para testing
         } catch (SQLException e) {
             System.out.println("Error al conectar: " + e.getMessage());
         }
     }
+
 }

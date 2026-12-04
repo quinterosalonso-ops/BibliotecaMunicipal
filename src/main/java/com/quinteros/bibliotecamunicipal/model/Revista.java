@@ -16,7 +16,6 @@ public class Revista extends Material {
         setCategoria(categoria);
     }
 
-    // Getters y Setters
     public Boolean getEsMensual() { return esMensual; }
     public void setEsMensual(Boolean esMensual) {
         if (esMensual == null) throw new IllegalArgumentException("Debe indicar si es mensual.");

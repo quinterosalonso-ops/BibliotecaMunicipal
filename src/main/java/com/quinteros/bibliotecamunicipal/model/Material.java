@@ -15,7 +15,6 @@ public abstract class Material {
         setCostoReposicion(costoReposicion);
     }
 
-    // Getters y Setters
     public Long getId() {
         return id;
     }

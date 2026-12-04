@@ -1,5 +1,6 @@
 package com.quinteros.bibliotecamunicipal.repository;
 
+import com.quinteros.bibliotecamunicipal.dao.BibliotecaDao;
 import com.quinteros.bibliotecamunicipal.dao.BibliotecaDaoImpl;
 import com.quinteros.bibliotecamunicipal.model.Material;
 
@@ -7,10 +8,14 @@ import java.util.List;
 
 public class BibliotecaRepositoryImpl implements BibliotecaRepository {
 
-    private final BibliotecaDaoImpl bibliotecaDao;
+    private final BibliotecaDao bibliotecaDao;
 
     public BibliotecaRepositoryImpl() {
         this.bibliotecaDao = new BibliotecaDaoImpl();
+    }
+
+    public BibliotecaRepositoryImpl(BibliotecaDao dao) {
+        this.bibliotecaDao = dao;
     }
 
     @Override

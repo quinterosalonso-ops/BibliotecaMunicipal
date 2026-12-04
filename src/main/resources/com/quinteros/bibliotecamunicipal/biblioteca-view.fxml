@@ -1,16 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.quinteros.bibliotecamunicipal.controller.BibliotecaController">
+<BorderPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="com.quinteros.bibliotecamunicipal.controller.BibliotecaController"
+            prefWidth="1050.0" prefHeight="768.0">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets top="15" right="15" bottom="15" left="15"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <top>
+        <Label text="Gestión de Biblioteca Municipal" style="-fx-font-size: 22px; -fx-font-weight: bold;">
+            <BorderPane.margin>
+                <Insets bottom="15"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <left>
+        <VBox spacing="10" prefWidth="320" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 15;">
+            <BorderPane.margin>
+                <Insets right="15"/>
+            </BorderPane.margin>
+
+            <Label text="Datos del Material" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Label text="Tipo de Material:"/>
+            <ComboBox fx:id="cbTipoMaterial" prefWidth="290"/>
+
+            <Label text="Título:"/>
+            <TextField fx:id="txtTitulo" promptText="Ej. Cien años de soledad"/>
+
+            <Label text="Año de Publicación:"/>
+            <TextField fx:id="txtAnio" promptText="Ej. 1967"/>
+
+            <Label text="Costo de Reposición:"/>
+            <TextField fx:id="txtCosto" promptText="Ej. 15000"/>
+
+            <CheckBox fx:id="chkDisponible" text="Disponible para préstamo" selected="true"/>
+
+            <Separator/>
+
+            <VBox fx:id="boxLibro" spacing="8">
+                <Label text="Género del Libro:"/>
+                <ComboBox fx:id="cbGenero" prefWidth="290"/>
+                <CheckBox fx:id="chkTapaDura" text="Tiene tapa dura"/>
+            </VBox>
+
+            <VBox fx:id="boxRevista" spacing="8" visible="false" managed="false">
+                <Label text="Categoría de la Revista:"/>
+                <ComboBox fx:id="cbCategoria" prefWidth="290"/>
+                <CheckBox fx:id="chkEsMensual" text="Publicación mensual"/>
+            </VBox>
+
+            <Separator/>
+
+            <HBox spacing="10">
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar" prefWidth="140"
+                        style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button fx:id="btnActualizar" text="Actualizar" onAction="#onActualizar" prefWidth="140" disable="true"
+                        style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+            <HBox spacing="10">
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar" prefWidth="140" disable="true"
+                        style="-fx-background-color: #c62828; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Limpiar" onAction="#onLimpiar" prefWidth="140"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar por ID:"/>
+                <TextField fx:id="txtBuscarId" promptText="Ingrese ID" prefWidth="120"/>
+                <Button text="Buscar" onAction="#onBuscarPorId"/>
+                <Button text="Mostrar Todos" onAction="#onListarTodos"/>
+            </HBox>
+
+            <TableView fx:id="tblMateriales" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="75"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="200"/>
+                    <TableColumn fx:id="colAnio" text="Año" prefWidth="60"/>
+                    <TableColumn fx:id="colCosto" text="Costo" prefWidth="80"/>
+                    <TableColumn fx:id="colDisponible" text="Disp." prefWidth="55"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle Específico" prefWidth="160"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 10 0 0 0;">
+            <Label fx:id="lblMensaje" text="Listo." style="-fx-font-size: 13px;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
